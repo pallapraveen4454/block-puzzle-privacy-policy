@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Privacy Policy for the BLOCK PUZZLE Android game (com.blockpuzzle.gameplay), detailing Firebase Authentication, Cloud Firestore, Google AdMob, local storage, permissions, and account deletion." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#2B1D18" />
+  <title>Privacy Policy — BLOCK PUZZLE</title>
+  <style>
+    :root {
+      --bg: #2B1D18;
+      --surface: #3A2720;
+      --surface-alt: #453027;
+      --border: #614536;
+      --accent: #D8B779;
+      --accent-soft: rgba(216, 183, 121, 0.14);
+      --text: #FFF8ED;
+      --text-muted: #D4C2AD;
+      --link: #F0CFA0;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+      --radius: 16px;
+      --max-w: 840px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F6F1EA;
+        --surface: #FFFFFF;
+        --surface-alt: #FAF6F0;
+        --border: #E2D5C5;
+        --accent: #8A5A24;
+        --accent-soft: rgba(138, 90, 36, 0.09);
+        --text: #241914;
+        --text-muted: #5C493D;
+        --link: #7C4B16;
+        --shadow: 0 12px 32px rgba(43, 29, 24, 0.08);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover,
+    a:focus-visible {
+      opacity: 0.85;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 10px);
+      gap: 3px;
+      padding: 7px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-mark span {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .brand-mark span:nth-child(2) {
+      opacity: 0.72;
+    }
+
+    .brand-mark span:nth-child(3) {
+      opacity: 0.55;
+    }
+
+    .brand-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .summary-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .summary-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    .summary-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .toc-title {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .toc-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 16px;
+      font-size: 0.92rem;
+    }
+
+    .toc-list a {
+      text-decoration: none;
+    }
+
+    .toc-list a:hover,
+    .toc-list a:focus-visible {
+      text-decoration: underline;
+    }
+
+    section {
+      scroll-margin-top: 18px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.24rem;
+      line-height: 1.3;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 5px;
+      word-break: break-word;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 10px 8px 0;
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 14px 12px 40px;
+      }
+
+      .hero,
+      .card {
+        padding: 18px 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #111111;
+      }
+
+      .hero,
+      .card {
+        background: #FFFFFF;
+        border-color: #CCCCCC;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      a {
+        color: #111111;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="brand-name">BLOCK PUZZLE</span>
+      </div>
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        This Privacy Policy explains how <strong>BLOCK PUZZLE</strong> collects, uses, stores, and shares
+        information when you use our Android application, including account features powered by Google Firebase
+        and advertisements powered by Google AdMob.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Application</span>
+          <span class="meta-value">BLOCK PUZZLE</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Android Package</span>
+          <span class="meta-value"><code>com.blockpuzzle.gameplay</code></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Effective / Updated</span>
+          <span class="meta-value">December 30, 2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Support Email</span>
+          <span class="meta-value"><a href="mailto:blockpuzzlesupport6711@gmail.com">blockpuzzlesupport6711@gmail.com</a></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="card" aria-label="Privacy Summary">
+      <h2>At a Glance</h2>
+      <div class="summary-grid">
+        <div class="summary-box">
+          <h3>Account &amp; Game Data</h3>
+          <p>Username, Firebase User ID (UID), Classic best score, Adventure progress, per-level scores, leaderboard entry, and basic preferences.</p>
+        </div>
+        <div class="summary-box">
+          <h3>Advertising &amp; Consent</h3>
+          <p>Google AdMob serves banner, interstitial, and optional rewarded ads and may process the Android Advertising ID and ad/device signals.</p>
+        </div>
+        <div class="summary-box">
+          <h3>Not Requested Directly</h3>
+          <p>The app does not ask for your personal email address, phone number, mailing address, GPS location, camera, microphone, or contacts.</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="card" aria-label="Table of Contents">
+      <p class="toc-title">Contents</p>
+      <ol class="toc-list">
+        <li><a href="#scope">1. Scope &amp; Overview</a></li>
+        <li><a href="#collected">2. Information We Collect</a></li>
+        <li><a href="#use">3. How We Use Information</a></li>
+        <li><a href="#firebase">4. Firebase Authentication &amp; Cloud Firestore</a></li>
+        <li><a href="#local-storage">5. Local Device Storage &amp; Offline Play</a></li>
+        <li><a href="#admob">6. Google AdMob, Advertising ID &amp; Consent</a></li>
+        <li><a href="#permissions">7. Android Permissions</a></li>
+        <li><a href="#notifications">8. Optional Local Daily Reminders</a></li>
+        <li><a href="#sharing">9. Data Sharing &amp; Third-Party Services</a></li>
+        <li><a href="#security">10. Account &amp; Data Security</a></li>
+        <li><a href="#retention-deletion">11. Data Retention &amp; Account Deletion</a></li>
+        <li><a href="#children">12. Children’s Privacy</a></li>
+        <li><a href="#changes">13. Changes to This Policy</a></li>
+        <li><a href="#contact">14. Contact Us</a></li>
+      </ol>
+    </nav>
+
+    <section id="scope" class="card">
+      <h2>1. Scope &amp; Overview</h2>
+      <p>
+        This Privacy Policy applies to the <strong>BLOCK PUZZLE</strong> Android game (package name
+        <code>com.blockpuzzle.gameplay</code>). It describes the data practices of the current app implementation,
+        including optional offline gameplay, cloud-synced username/password accounts, global Classic Mode
+        leaderboards, local reminders, and Google AdMob advertisements.
+      </p>
+      <p>
+        By creating an account or using BLOCK PUZZLE, you acknowledge the practices described in this policy.
+        Third-party services integrated into the app—specifically Google Firebase and Google AdMob—also process
+        certain data under Google’s own terms and privacy policies.
+      </p>
+    </section>
+
+    <section id="collected" class="card">
+      <h2>2. Information We Collect</h2>
+      <p>BLOCK PUZZLE collects and processes the following categories of information:</p>
+      <ul>
+        <li>
+          <strong>Account credentials you provide:</strong> Your chosen username (3–24 characters using letters,
+          numbers, underscores, or hyphens) and password. The app itself does not ask you for a personal email
+          address, phone number, legal name, or physical address.
+        </li>
+        <li>
+          <strong>Account identifiers:</strong> A unique Firebase User ID (<code>uid</code>), your lowercase
+          username slug for uniqueness checks, and an internal synthetic identifier
+          (<code>&lt;username&gt;@users.blockpuzzle.internal</code>) used strictly to connect your username to
+          Firebase Email/Password Authentication.
+        </li>
+        <li>
+          <strong>Gameplay progress &amp; preferences:</strong> Classic Mode best score, Adventure Mode highest
+          unlocked level, completed level numbers, Season 2 unlock and celebration flags, per-level Adventure
+          best scores, and basic app preferences (Sound effects and Vibration settings, plus a legacy disabled
+          background-music flag kept for database schema compatibility).
+        </li>
+        <li>
+          <strong>Leaderboard information:</strong> When signed in with a Classic best score greater than zero,
+          your display name (matching your account username for password accounts), Classic best score, game mode
+          (<code>"classic"</code>), and timestamps. For legacy Google-authenticated profiles only, an optional
+          profile photo URL (<code>photoURL</code>) may be stored if already present on the profile.
+        </li>
+        <li>
+          <strong>Advertising &amp; technical signals (via Google AdMob):</strong> On Android, the Google AdMob
+          SDK and Google User Messaging Platform (UMP) may automatically collect device and advertising data such
+          as the Android Advertising ID (<code>AD_ID</code>), IP address (which may be used to estimate coarse
+          location/region), app and ad interaction events, and diagnostic/performance data as described in
+          <a href="#admob">Section 6</a>.
+        </li>
+      </ul>
+      <div class="callout">
+        <strong>Passwords:</strong> Your password is transmitted over encrypted HTTPS/TLS directly to Google
+        Firebase Authentication and is never stored in plaintext inside the app, local storage, or Cloud Firestore.
+      </div>
+    </section>
+
+    <section id="use" class="card">
+      <h2>3. How We Use Information</h2>
+      <p>We use the information described above to:</p>
+      <ul>
+        <li>Create, authenticate, and maintain your BLOCK PUZZLE account and signed-in session.</li>
+        <li>Reserve unique usernames and prevent duplicate or impersonating leaderboard names.</li>
+        <li>Save and synchronize your Classic best score, Adventure progress, per-level scores, and preferences across sessions and devices.</li>
+        <li>Display the top 100 Classic Mode scores on the Global Leaderboard to authenticated players.</li>
+        <li>Request, display, measure, and manage consent for banner, interstitial, and optional rewarded video advertisements on Android via Google AdMob.</li>
+        <li>Schedule optional local daily play reminders on your device when enabled.</li>
+        <li>Maintain app security, prevent abuse or score tampering, and respond to player support or account-deletion requests.</li>
+      </ul>
+    </section>
+
+    <section id="firebase" class="card">
+      <h2>4. Firebase Authentication &amp; Cloud Firestore</h2>
+      <p>
+        BLOCK PUZZLE uses <strong>Google Firebase</strong> for cloud authentication and database storage:
+      </p>
+      <ul>
+        <li>
+          <strong>Firebase Authentication:</strong> Manages username-and-password sign-up and sign-in using the
+          internal synthetic email format (<code>@users.blockpuzzle.internal</code>). Your sign-in session is
+          persisted locally on your device using IndexedDB/local storage so you remain signed in until you sign out.
+        </li>
+        <li>
+          <strong>Cloud Firestore:</strong> Stores structured account and game records across three collections:
+        </li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Collection</th>
+              <th>Who Can Read</th>
+              <th>Data Stored</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/users/{uid}</code></td>
+              <td>Authenticated account owner only</td>
+              <td><code>uid</code>, <code>username</code>, <code>usernameLower</code>, <code>classicBestScore</code>, <code>highestUnlockedLevel</code>, <code>completedLevels</code>, <code>season2Unlocked</code>, <code>season2UnlockCelebrated</code>, <code>adventureLevelBestScores</code>, <code>settings</code>, <code>createdAt</code>, <code>updatedAt</code></td>
+            </tr>
+            <tr>
+              <td><code>/usernames/{usernameLower}</code></td>
+              <td>Authenticated single-document lookup only (listing blocked)</td>
+              <td><code>uid</code>, <code>username</code>, <code>usernameLower</code>, <code>createdAt</code></td>
+            </tr>
+            <tr>
+              <td><code>/leaderboard_classic/{uid}</code></td>
+              <td>Authenticated BLOCK PUZZLE players (up to top 100 listed)</td>
+              <td><code>uid</code>, <code>displayName</code>, <code>photoURL</code> (empty for password accounts; optional for legacy Google profiles), <code>bestScore</code>, <code>mode</code> (<code>"classic"</code>), <code>createdAt</code>, <code>updatedAt</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        When signed in and connected to the internet, eligible local progress, preferences, and Classic best
+        scores synchronize automatically with Cloud Firestore on startup, when connectivity returns, after
+        completing levels or games, and before signing out.
+      </p>
+    </section>
+
+    <section id="local-storage" class="card">
+      <h2>5. Local Device Storage &amp; Offline Play</h2>
+      <p>
+        To support fast startup and offline Classic and Adventure gameplay, BLOCK PUZZLE stores certain data
+        locally on your device using browser/WebView storage (<code>localStorage</code> and IndexedDB):
+      </p>
+      <ul>
+        <li>Classic best score, Adventure progress, and per-level Adventure best scores.</li>
+        <li>Sound effects and vibration toggles and local notification reminder preferences.</li>
+        <li>Authentication session persistence and a UID-scoped offline stash for unsynced progress.</li>
+        <li>Temporary gameplay snapshots and per-run rewarded ad Chance/Continue flags (kept locally and not uploaded to Cloud Firestore).</li>
+      </ul>
+      <p>
+        When you log out, active local gameplay slots are cleared so another user on the same device does not
+        inherit your scores or levels, while any unsynced offline progress linked to your UID remains isolated
+        for when you sign back in.
+      </p>
+    </section>
+
+    <section id="admob" class="card">
+      <h2>6. Google AdMob, Advertising ID &amp; Consent</h2>
+      <p>
+        On Android, BLOCK PUZZLE integrates <strong>Google AdMob</strong> to display three types of ads:
+      </p>
+      <ul>
+        <li><strong>Banner ads:</strong> Displayed in a fixed reserved space at the bottom of gameplay screens for signed-in sessions.</li>
+        <li><strong>Interstitial ads:</strong> Displayed periodically at natural transitions (such as Next Level or Play Again after Game Over).</li>
+        <li><strong>Rewarded video ads:</strong> Optional player-initiated ads (for a one-time Chance/Continue recovery). Rewards are granted only after Google AdMob confirms the video ad reward callback.</li>
+      </ul>
+      <p>
+        <strong>Data processed by Google AdMob:</strong> In order to serve, cap, measure, and prevent fraud on
+        advertisements, Google AdMob and its mediation/ad-tech partners may collect and process information such
+        as the <strong>Android Advertising ID (<code>AD_ID</code>)</strong>, IP address (which can indicate
+        general location/region), device and app information, ad view/click interactions, and crash or
+        diagnostic signals.
+      </p>
+      <p>
+        <strong>Consent, personalized &amp; non-personalized ads:</strong>
+      </p>
+      <ul>
+        <li>
+          Where required by applicable law (such as in the EEA, UK, or certain other regions), BLOCK PUZZLE
+          requests consent status through <strong>Google’s User Messaging Platform (UMP)</strong> and displays
+          the consent form before requesting ads.
+        </li>
+        <li>
+          Whether ads are personalized or non-personalized depends on your region’s requirements, your choices in
+          the Google consent prompt, and your Android device advertising settings. The app does not manually force
+          all users into personalized advertising.
+        </li>
+        <li>
+          When required by your consent status, a <strong>Privacy Options</strong> control appears inside the
+          app under <strong>Settings &gt; More Settings</strong> so you can revisit or update your ad consent
+          choices at any time.
+        </li>
+        <li>
+          You can also reset or opt out of personalized ads on Android through
+          <strong>Settings &gt; Google &gt; Ads</strong> (or <strong>Privacy &gt; Ads</strong>, depending on
+          your Android version).
+        </li>
+      </ul>
+    </section>
+
+    <section id="permissions" class="card">
+      <h2>7. Android Permissions</h2>
+      <p>
+        Based on the app’s Android manifest, BLOCK PUZZLE declares the following permissions:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>INTERNET</code></td>
+              <td>Required for Firebase Authentication, Cloud Firestore sync, leaderboards, and Google AdMob ads and consent.</td>
+            </tr>
+            <tr>
+              <td><code>ACCESS_NETWORK_STATE</code></td>
+              <td>Checks connectivity status so offline gameplay, leaderboard messages, and ad requests degrade gracefully.</td>
+            </tr>
+            <tr>
+              <td><code>VIBRATE</code></td>
+              <td>Provides optional haptic feedback during gameplay when vibration is enabled.</td>
+            </tr>
+            <tr>
+              <td><code>POST_NOTIFICATIONS</code></td>
+              <td>Optional on Android 13+ to display locally scheduled daily play reminders.</td>
+            </tr>
+            <tr>
+              <td><code>com.google.android.gms.permission.AD_ID</code></td>
+              <td>Allows Google AdMob to access the Android Advertising ID for ad delivery, measurement, and fraud prevention subject to your consent and device settings.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The app explicitly removes <code>SCHEDULE_EXACT_ALARM</code> and does <strong>not</strong> request
+        precise/coarse location, camera, microphone, contacts, SMS, call log, or external file storage permissions.
+      </p>
+    </section>
+
+    <section id="notifications" class="card">
+      <h2>8. Optional Local Daily Reminders</h2>
+      <p>
+        On Android, BLOCK PUZZLE offers optional daily play reminders scheduled locally on your device at five
+        fixed times (7:00 AM, 9:00 AM, 1:00 PM, 7:00 PM, and 9:00 PM local device time). These reminders are
+        enabled by default and operate entirely offline.
+      </p>
+      <ul>
+        <li>Your reminder enabled/disabled preference is stored only in local device storage (scoped by account UID) and is <strong>not</strong> uploaded to Firebase or Cloud Firestore.</li>
+        <li>On Android 13+, notification permission is requested on first launch/sign-in or when turning reminders on in Settings, and is not repeatedly prompted if denied.</li>
+        <li>You can turn reminders off at any time in the app’s Settings or in Android system notification settings.</li>
+      </ul>
+    </section>
+
+    <section id="sharing" class="card">
+      <h2>9. Data Sharing &amp; Third-Party Services</h2>
+      <p>
+        We do not sell your personal information directly to third parties. Information is shared only in the
+        following limited ways:
+      </p>
+      <ul>
+        <li>
+          <strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Processes account credentials,
+          UIDs, gameplay progress, preferences, and leaderboard records as our cloud infrastructure provider.
+          See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy &amp; Security</a>
+          and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        </li>
+        <li>
+          <strong>Google AdMob &amp; User Messaging Platform (UMP):</strong> Processes advertising identifiers,
+          device/region signals, interaction data, and consent choices to serve and measure ads on Android.
+          See <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Technologies &amp; Policies</a>
+          and <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer">Google AdMob Privacy &amp; Messaging</a>.
+        </li>
+        <li>
+          <strong>Other Authenticated Players (Leaderboard):</strong> If you submit a Classic score greater than
+          zero while signed in, your username/display name and Classic best score (and optional legacy
+          <code>photoURL</code> if present) are visible to other signed-in players in the Classic Leaderboard.
+        </li>
+        <li>
+          <strong>Legal &amp; Safety Obligations:</strong> Where reasonably required to comply with applicable
+          law, respond to valid legal requests, or protect users and service integrity.
+        </li>
+      </ul>
+    </section>
+
+    <section id="security" class="card">
+      <h2>10. Account &amp; Data Security</h2>
+      <p>We apply technical safeguards designed to protect your account and gameplay data:</p>
+      <ul>
+        <li>All communication between the app, Firebase, and Google AdMob uses encrypted HTTPS/TLS connections.</li>
+        <li>Cloud Firestore security rules enforce strict owner-only access on <code>/users/{uid}</code>, block collection-wide listing of user accounts and usernames, prevent account/score deletion by clients, and enforce monotonic score/progress validation.</li>
+        <li>Firebase Authentication securely hashes passwords and never exposes them to client code or Firestore.</li>
+      </ul>
+      <p>
+        <strong>Important account recovery note:</strong> Because BLOCK PUZZLE does not collect a personal email
+        address, automated email password-reset links cannot be sent to your synthetic account identifier
+        (<code>@users.blockpuzzle.internal</code>). Please keep your password private and choose a strong, unique
+        password. If you lose access to your account, contact support using the email below for manual
+        ownership verification—never send your password by email.
+      </p>
+      <p>
+        No online system can guarantee absolute security, so please notify us promptly if you suspect
+        unauthorized access to your account.
+      </p>
+    </section>
+
+    <section id="retention-deletion" class="card">
+      <h2>11. Data Retention &amp; Account Deletion</h2>
+      <p>
+        We retain your Firebase Authentication record, Cloud Firestore user profile (<code>/users/{uid}</code>),
+        username reservation (<code>/usernames/{usernameLower}</code>), and Classic leaderboard entry
+        (<code>/leaderboard_classic/{uid}</code>) for as long as your account remains active so your progress
+        and scores remain available across sessions and devices.
+      </p>
+      <h3>How to Request Account &amp; Data Deletion</h3>
+      <p>
+        You may request deletion of your BLOCK PUZZLE account and associated cloud records at any time by
+        emailing <a href="mailto:blockpuzzlesupport6711@gmail.com?subject=BLOCK%20PUZZLE%20Account%20Deletion%20Request">blockpuzzlesupport6711@gmail.com</a>:
+      </p>
+      <ol>
+        <li>Use the subject line <strong>“BLOCK PUZZLE Account Deletion Request”</strong>.</li>
+        <li>Include your exact BLOCK PUZZLE <strong>username</strong> (for example, the name shown in your account menu or leaderboard). <strong>Do not send your password.</strong></li>
+        <li>To protect accounts against unauthorized deletion, we may ask you to confirm basic ownership details (such as approximate signup period or recent Adventure/Classic progress).</li>
+        <li>Once verified, we will permanently delete your Firebase Authentication account, <code>/users/{uid}</code> document, <code>/usernames/{usernameLower}</code> reservation, and <code>/leaderboard_classic/{uid}</code> leaderboard entry. We aim to process verified deletion requests promptly and within the period required by applicable law.</li>
+      </ol>
+      <p>
+        <strong>Local device data:</strong> You can delete locally stored scores, preferences, session data, and
+        offline stashes at any time by clearing the app’s storage in Android
+        <strong>Settings &gt; Apps &gt; Block Puzzle &gt; Storage &gt; Clear Storage</strong>, or by uninstalling
+        the app. Data independently processed by Google AdMob is governed by Google’s retention and deletion
+        controls.
+      </p>
+    </section>
+
+    <section id="children" class="card">
+      <h2>12. Children’s Privacy</h2>
+      <p>
+        BLOCK PUZZLE is a general-audience puzzle game and is not specifically directed to children. The app does
+        not include an age-screening prompt during registration and does not ask players for personal email
+        addresses, phone numbers, legal names, or mailing addresses.
+      </p>
+      <p>
+        On Android, advertisements are served by Google AdMob using regional consent prompts where required, and
+        accounts store only the chosen username, Firebase User ID (UID), gameplay progress, scores, and basic
+        preferences. If a parent or guardian believes a child has created an account or submitted information
+        they would like removed, please contact
+        <a href="mailto:blockpuzzlesupport6711@gmail.com">blockpuzzlesupport6711@gmail.com</a> with the
+        relevant username—do not send any password—so we can review and remove the account and associated cloud
+        data.
+      </p>
+    </section>
+
+    <section id="changes" class="card">
+      <h2>13. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in gameplay features, third-party
+        services, or legal requirements. When we do, we will publish the revised policy on this page and update
+        the <strong>Effective / Updated</strong> date at the top. Continued use of BLOCK PUZZLE after an update
+        means you acknowledge the revised policy.
+      </p>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>14. Contact Us</h2>
+      <p>
+        If you have any questions about this Privacy Policy, your data rights, or account deletion requests,
+        please contact us at:
+      </p>
+      <ul>
+        <li><strong>App:</strong> BLOCK PUZZLE (<code>com.blockpuzzle.gameplay</code>)</li>
+        <li><strong>Email:</strong> <a href="mailto:blockpuzzlesupport6711@gmail.com">blockpuzzlesupport6711@gmail.com</a></li>
+      </ul>
+      <p>Please include your username when contacting us about an account—never share your password.</p>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 BLOCK PUZZLE. All rights reserved.</p>
+    </footer>
+  </main>
+</body>
+</html>
